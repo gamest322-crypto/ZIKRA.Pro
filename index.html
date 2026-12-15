@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ad1457">
+<title>ذِكْـرَيَـاتْ ❤️✨</title>
+<link rel="icon" href="icon-512.png.JPG">
+<link rel="apple-touch-icon" href="icon-512.png.JPG">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0d0b0e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ذكريات">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:linear-gradient(180deg,#f8a4c0,#ec407a);min-height:100vh;color:#fff}
+.zakhrafa{font-family:'Aref Ruqaa',serif;font-size:58px;font-weight:700;line-height:1.2;background:linear-gradient(180deg,#FFF8DC,#FFD700 30%,#D4AF37 55%,#B8860B 80%,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 6px 15px #880e4f);text-align:center}
+.topbar{position:fixed;top:0;right:0;left:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:linear-gradient(180deg,rgba(136,14,79,.85),transparent)}
+.settingsBtn{width:44px;height:44px;background:#fff;border:none;border-radius:50%;font-size:22px;cursor:pointer}
+.hero{min-height:68vh;background:linear-gradient(180deg,rgba(136,14,79,.15),rgba(236,64,122,.55) 60%,#f48fb1),url(https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2);background-size:cover;background-position:center;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 20px 20px}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(136,14,79,.35),rgba(233,30,99,.45) 60%,#f48fb1)}
+.hero>*{position:relative;z-index:2}
+.crown{font-size:52px;filter:drop-shadow(0 5px 15px #FFD700)}
+.btn{width:100%;padding:15px;background:linear-gradient(135deg,#ad1457,#e91e63);color:#fff;border:none;border-radius:16px;margin-top:10px;font-weight:800;cursor:pointer;font-size:16px;box-shadow:0 8px 20px #880e4f44;text-decoration:none;display:block;text-align:center}
+.btn-green{background:linear-gradient(135deg,#1b5e20,#2e7d32) !important}
+.btn-gold{background:linear-gradient(135deg,#B8860B,#FFD700) !important;color:#880e4f !important}
+input,textarea,select{width:100%;padding:13px;margin:7px 0;border:2px solid #f06292;border-radius:14px;font-size:16px;background:#fff;color:#333}
+label{font-size:13px;color:#ad1457;font-weight:800;display:block;margin-top:10px;text-align:right}
+.card{background:rgba(255,255,255,.97);padding:16px;border-radius:20px;margin-bottom:14px;box-shadow:0 8px 25px #880e4f33;text-align:right;border:1px solid #f8bbd0;color:#333;position:relative;overflow:hidden;padding-bottom:28px}
+.card::after{content:'✦ 𝓔𝓷𝓰’𝓜𝓪𝓱𝓶𝓸𝓾𝓭 👑 ✦ 01021576214';position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:'Great Vibes',cursive;font-size:12px;color:#ad1457cc;white-space:nowrap}
+.modal{display:none;position:fixed;inset:0;background:#000a;justify-content:center;align-items:center;z-index:300;padding:12px}
+.box{background:#fff;width:100%;max-width:450px;border-radius:22px;padding:22px;max-height:92vh;overflow:auto;text-align:right;color:#333}
+.imgPrev{width:100%;height:160px;border-radius:14px;object-fit:cover;margin-top:8px;display:none}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 20px;border-radius:25px;z-index:99999;display:none;font-weight:700;max-width:90%;text-align:center}
+.payCard{background:#fce4ec;padding:16px;border-radius:18px;text-align:center;color:#333}
+.payNum{background:#fff;border:2px dashed #ad1457;padding:12px;border-radius:14px;font-size:22px;font-weight:900;direction:ltr;margin:10px 0;color:#ad1457}
+.storageBar{height:10px;background:#fce4ec;border-radius:10px;overflow:hidden;margin:8px 0}
+.storageFill{height:100%;background:linear-gradient(90deg,#FFD700,#ad1457);width:0%;transition:width .5s}
+.savedBox{background:#f3e5f5;padding:12px;border-radius:14px;text-align:center;border:1px solid #e1bee7}
+.watermark-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;overflow:hidden}
+.watermark-bg span{font-family:'Great Vibes',cursive;font-size:18px;color:#fff;margin:28px 18px;white-space:nowrap;text-shadow:0 1px 4px #880e4f}
+.annivBanner{display:none;background:linear-gradient(135deg,#FFD700,#ff6f00);color:#fff;padding:16px;border-radius:18px;text-align:center;margin-top:14px;box-shadow:0 8px 20px #ff6f0044;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="watermark-bg"><span>✦ 𝓔𝓷𝓰’𝓜𝓪𝓱𝓶𝓸𝓾𝓭 👑 ✦ 01021576214</span><span>✦ 𝓔𝓷𝓰’𝓜𝓪𝓱𝓶𝓸𝓾𝓭 👑 ✦ 01021576214</span><span>✦ 𝓔𝓷𝓰’𝓜𝓪𝓱𝓶𝓸𝓾𝓭 👑 ✦ 01021576214</span><span>✦ 𝓔𝓷𝓰’𝓜𝓪𝓱𝓶𝓸𝓾𝓭 👑 ✦ 01021576214</span><span>✦ 𝓔𝓷𝓰’𝓜𝓪𝓱𝓶𝓸𝓾𝓭 👑 ✦ 01021576214</span><span>✦ 𝓔𝓷𝓰’𝓜𝓪𝓱𝓶𝓸𝓾𝓭 👑 ✦ 01021576214</span><span>✦ 𝓔𝓷𝓰’𝓜𝓪𝓱𝓶𝓸𝓾𝓭 👑 ✦ 01021576214</span><span>✦ 𝓔𝓷𝓰’𝓜𝓪𝓱𝓶𝓸𝓾𝓭 👑 ✦ 01021576214</span></div>
+
+<div id="activation" style="position:fixed;inset:0;background:linear-gradient(180deg,#f06292,#ad1457);z-index:10000;display:flex;justify-content:center;align-items:center;padding:16px;overflow-y:auto">
+  <div style="background:#fff;padding:24px;border-radius:28px;max-width:390px;width:100%;text-align:center;color:#333;margin:auto">
+    <div class="crown">👑</div>
+    <div class="zakhrafa" style="font-size:44px">ذِكْـرَيَـاتْ</div>
+    <div class="payCard">
+      <b style="color:#ad1457;font-size:17px">💰 ادفع بضغطة واحدة</b>
+      <p style="font-size:13px;color:#777;margin:6px 0">فودافون كاش أو انستا باي</p>
+      <div class="payNum">01021576214</div>
+      <button type="button" onclick="copyPay()" style="width:100%;background:#ad1457;color:#fff;border:none;padding:11px;border-radius:12px;font-weight:800;cursor:pointer">📋 انسخ رقم الدفع</button>
+      <a href="https://wa.me/201021576214?text=%D8%A7%D9%86%D8%A7%20%D8%AF%D9%81%D8%B9%D8%AA%20%D8%B0%D9%83%D8%B1%D9%8A%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D9%88%D8%AF" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:10px;background:#25D366;color:#fff;padding:12px;border-radius:12px;text-decoration:none;font-weight:800">💬 أنا دفعت - خد الكود واتساب</a>
+    </div>
+    <div style="margin:16px 0 4px;border-top:1px dashed #f48fb1;padding-top:14px">
+      <b style="color:#ad1457">معاك كود؟ اربطه بالجيميل 👇</b>
+    </div>
+    <input id="gmailInput" type="email" placeholder="اكتب الجيميل بتاعك" style="text-align:left;direction:ltr">
+    <input id="activationInput" placeholder="ZIKRA-XXXX-XXXX" style="text-align:center;font-weight:800;text-transform:uppercase">
+    <div id="createPassBox" style="display:none;background:#fff3e0;padding:12px;border-radius:14px;margin-top:8px;border:1px solid #ffcc80">
+      <b style="color:#e65100">🔐 الباسورد</b>
+      <input id="newPassInput" type="password" placeholder="الباسورد - 4 حروف على الأقل">
+      <input id="newPassConfirm" type="password" placeholder="أكد الباسورد تاني - أول مرة بس">
+    </div>
+    <button type="button" class="btn" onclick="checkActivation()">تفعيل وربط بالجيميل ✅</button>
+    <p id="activationErr" style="color:#c62828;font-weight:700;font-size:14px"></p>
+    <p style="font-family:'Great Vibes',cursive;color:#ad1457;font-size:20px">✦ 𝓔𝓷𝓰’𝓜𝓪𝓱𝓶𝓸𝓾𝓭 👑 ✦<br><span style="font-family:monospace;font-size:12px;direction:ltr;display:block">01021576214</span></p>
+  </div>
+</div>
+
+<div class="topbar">
+  <div style="font-weight:900;text-shadow:0 1px 5px #880e4f">ذِكْـرَيَـاتْ 👑</div>
+  <button type="button" class="settingsBtn" onclick="openSettings()">⚙️</button>
+</div>
+
+<div id="lock" style="position:fixed;inset:0;background:linear-gradient(180deg,#f06292,#ad1457);z-index:9999;display:none;justify-content:center;align-items:center;padding:20px">
+  <div style="background:#fff;padding:28px;border-radius:28px;max-width:380px;width:100%;text-align:center;color:#333">
+    <div class="crown">👑</div>
+    <div class="zakhrafa">ذِكْـرَيَـاتْ</div>
+    <p style="color:#ad1457;font-weight:700">أهلا بيك تاني ❤️</p>
+    <div id="savedLogin" style="display:none">
+      <div class="savedBox">
+        <div style="font-size:13px;color:#777">مسجل بـ</div>
+        <b id="savedGmailShow" style="color:#ad1457;direction:ltr;display:block"></b>
+        <small id="savedCodeShow" style="color:#888"></small>
+      </div>
+      <input type="password" id="pwInputSaved" placeholder="اكتب الباسورد عشان تفتح 🔐" style="text-align:center;margin-top:12px">
+      <button type="button" class="btn" onclick="enterWithSaved()">دخول بالباسورد 🔗</button>
+      <button type="button" onclick="showFullLogin()" style="background:none;border:none;color:#ad1457;font-size:13px;text-decoration:underline;cursor:pointer;margin-top:8px">فتح من جهاز تاني؟ اضغط هنا</button>
+    </div>
+    <div id="fullLogin" style="display:none">
+      <p style="font-size:13px;color:#888">جهاز جديد - اكتب بياناتك كاملة</p>
+      <input id="loginGmail" placeholder="الجيميل بتاعك" style="text-align:left;direction:ltr">
+      <input id="coupleInput" placeholder="الكود بتاعكم" style="text-align:center;font-weight:700">
+      <input type="password" id="pwInput" placeholder="الباسورد" style="text-align:center">
+      <button type="button" class="btn" onclick="enterApp()">دخول 🔗</button>
+      <button type="button" onclick="backToSaved()" style="background:none;border:none;color:#999;font-size:12px;text-decoration:underline;cursor:pointer;margin-top:6px">رجوع للباسورد بس</button>
+    </div>
+    <p id="err" style="color:#c62828"></p>
+    <button type="button" onclick="logoutAndReset()" style="background:none;border:none;color:#999;font-size:12px;text-decoration:underline;cursor:pointer">تسجيل خروج من الجهاز ده</button>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="crown">👑</div>
+  <div class="zakhrafa">ذِكْـرَيَـاتْ</div>
+  <div style="font-size:28px">❤️✨</div>
+  <p>لحظاتكم الجميلة محفوظة للأبد</p>
+  <h3 id="coupleNamesDisplay" style="margin:8px 0;background:rgba(255,255,255,.25);padding:8px 18px;border-radius:20px">اكتب الأسماء من ⚙️</h3>
+  <p style="background:#ffffff33;padding:6px 14px;border-radius:12px">كود: <b id="showCode"></b></p>
+  <div style="background:#fff;color:#ad1457;padding:9px 18px;border-radius:25px;font-weight:800;margin-top:10px">📅 من يوم: <span id="dateDisplay">اختار التاريخ من الضبط</span></div>
+  <div style="display:flex;gap:8px;margin-top:14px">
+    <div style="background:rgba(255,255,255,.30);padding:10px 14px;border-radius:16px;min-width:62px"><span id="d" style="font-weight:900;font-size:21px">0</span><br><small>يوم</small></div>
+    <div style="background:rgba(255,255,255,.30);padding:10px 14px;border-radius:16px;min-width:62px"><span id="h" style="font-weight:900;font-size:21px">0</span><br><small>س</small></div>
+    <div style="background:rgba(255,255,255,.30);padding:10px 14px;border-radius:16px;min-width:62px"><span id="m" style="font-weight:900;font-size:21px">0</span><br><small>د</small></div>
+    <div style="background:rgba(255,255,255,.30);padding:10px 14px;border-radius:16px;min-width:62px"><span id="s" style="font-weight:900;font-size:21px">0</span><br><small>ث</small></div>
+  </div>
+</div>
+
+<div style="padding:18px;max-width:720px;margin:auto;position:relative;z-index:1">
+  <div id="anniversaryBanner" class="annivBanner">
+    <div style="font-size:28px">🎉</div>
+    <b id="anniversaryText" style="font-size:16px"></b>
+    <p style="font-size:13px;margin:6px 0 0;opacity:.9">اضغط عشان تشوف الذكرى ❤️</p>
+  </div>
+  <div style="background:rgba(255,255,255,.95);color:#333;padding:14px;border-radius:16px;text-align:right">
+    <b>💾 التخزين</b>
+    <div class="storageBar"><div id="storageFill" class="storageFill"></div></div>
+    <small id="storageText">جاري حساب المساحة...</small>
+  </div>
+  <button type="button" class="btn btn-green" onclick="document.getElementById('addModal').style.display='flex'">+ إضافة ذكرى جديدة ✨</button>
+  <button type="button" class="btn" style="background:#ff6f00" onclick="enableNotifications()">🔔 فعل إشعارات الذكرى السنوية</button>
+  <button type="button" class="btn btn-gold" onclick="exportBackup()">💾 تصدير نسخة احتياطية</button>
+  <button type="button" class="btn" style="background:#6a1b9a" onclick="document.getElementById('importFile').click()">📥 استيراد نسخة احتياطية</button>
+  <input type="file" id="importFile" accept=".json" style="display:none">
+  <div id="list" style="margin-top:18px"></div>
+</div>
+
+<div id="settingsModal" class="modal">
+  <div class="box">
+    <h3 style="margin-top:0;color:#ad1457">⚙️ الضبط</h3>
+    <label>📅 تاريخ البداية</label>
+    <input type="date" id="setDate">
+    <label>💑 اسم الأول</label>
+    <input id="setName1">
+    <label>💑 اسم التاني</label>
+    <input id="setName2">
+    <button type="button" class="btn" onclick="saveSettings()">حفظ ✅</button>
+    <button type="button" class="btn" style="background:#999" onclick="document.getElementById('settingsModal').style.display='none'">إلغاء</button>
+  </div>
+</div>
+
+<div id="addModal" class="modal">
+  <div class="box">
+    <h3 style="color:#ad1457">ذكرى جديدة ✨</h3>
+    <select id="type">
+      <option>ذكرى ❤️✨</option>
+      <option>رسالة حب 💌</option>
+      <option>صورة 📸</option>
+    </select>
+    <input id="title" placeholder="عنوان الذكرى">
+    <textarea id="desc" placeholder="اكتب ذكرياتك..." rows="4"></textarea>
+    <input type="file" id="file" accept="image/*">
+    <img id="addPrev" class="imgPrev">
+    <button type="button" class="btn btn-green" onclick="saveMemory()">حفظ ✨</button>
+    <button type="button" class="btn" style="background:#999" onclick="document.getElementById('addModal').style.display='none'">إلغاء</button>
+  </div>
+</div>
+
+<script>
+// ===== توليد manifest + sw أوتوماتيك =====
+(function(){
+  var manifest = {
+    name:"ذكريات - Zikrayat",
+    short_name:"ذكريات",
+    description:"لحظاتكم الجميلة محفوظة للأبد ❤️",
+    start_url:"./",
+    display:"standalone",
+    background_color:"#ad1457",
+    theme_color:"#ad1457",
+    orientation:"portrait",
+    icons:[
+      {src:"icon-512.png",sizes:"512x512",type:"image/png",purpose:"any maskable"},
+      {src:"icon-512.png",sizes:"192x192",type:"image/png"}
+    ]
+  };
+  var blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  var link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = URL.createObjectURL(blob);
+  document.head.appendChild(link);
+
+
+})();
+
+// ===== أدوات مساعدة وحماية XSS =====
+function escapeHtml(str){
+  if(str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function isSafeImageSrc(src){
+  if(!src || typeof src !== 'string') return false;
+  return src.startsWith('data:image/') || src.startsWith('https://') || src.startsWith('http://') || src.startsWith('./') || src.startsWith('icon-512.png');
+}
+
+function parseLocalDate(dateStr){
+  if(!dateStr) return null;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(dateStr)){
+    var parts = dateStr.split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0, 0);
+  }
+  var d = new Date(dateStr);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+var SERVER_URL = "https://script.google.com/macros/s/AKfycbya_ysnBgXwGwWnR3fQx3TBAKYSeGgifiwKL62cQYIuFvkuGzL80er-Hbqg8_83PA/exec";
+
+var toastTimer = null;
+function showToast(m){
+  var t = document.getElementById('toast');
+  t.innerText = m;
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+}
+
+function copyPay(){
+  var t = "01021576214";
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ showToast('✅ اتنسخ رقم الدفع'); }).catch(function(){ showToast('الرقم: ' + t); });
+  } else {
+    showToast('الرقم: ' + t);
+  }
+}
+
+function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+function safeRemove(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+// ===== IndexedDB =====
+var db = null;
+function openDB(){
+  return new Promise(function(res,rej){
+    var req = indexedDB.open('ZikrayatPRO', 1);
+    req.onupgradeneeded = function(){
+      var d = req.result;
+      if(!d.objectStoreNames.contains('memories')) d.createObjectStore('memories', {keyPath:'time'});
+      if(!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', {keyPath:'key'});
+    };
+    req.onsuccess = function(){ db = req.result; res(db); };
+    req.onerror = function(){ rej(req.error); };
+  });
+}
+function dbPut(store,obj){
+  return new Promise(function(res){
+    if(!db){ res(false); return; }
+    var tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).put(obj);
+    tx.oncomplete = function(){ res(true); };
+    tx.onerror = function(){ res(false); };
+  });
+}
+function dbGetAll(store){
+  return new Promise(function(res){
+    if(!db){ res([]); return; }
+    var tx = db.transaction(store, 'readonly');
+    var req = tx.objectStore(store).getAll();
+    req.onsuccess = function(){ res(req.result || []); };
+    req.onerror = function(){ res([]); };
+  });
+}
+function dbDelete(store,key){
+  return new Promise(function(res){
+    if(!db){ res(); return; }
+    var tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).delete(key);
+    tx.oncomplete = function(){ res(); };
+    tx.onerror = function(){ res(); };
+  });
+}
+
+// ===== التفعيل والدخول =====
+function getDeviceId(){
+  var id = safeGet('zikra_device_id');
+  if(!id){
+    id = 'DEV-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+    safeSet('zikra_device_id', id);
+  }
+  return id;
+}
+
+function isValidGmail(g){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g) && g.toLowerCase().endsWith('@gmail.com');
+}
+
+async function callServer(action,payload){
+  var bodyObj = Object.assign({}, payload, { action: action });
+  var res = await fetch(SERVER_URL, {
+    method: "POST",
+    body: JSON.stringify(bodyObj)
+  });
+  return await res.json();
+}
+
+document.getElementById('activationInput').addEventListener('input', function(){
+  var code = this.value.trim().toUpperCase();
+  if(code.length >= 10){
+    document.getElementById('createPassBox').style.display = 'block';
+  }
+});
+
+async function checkActivation(){
+  var gmail = document.getElementById('gmailInput').value.trim().toLowerCase();
+  var code = document.getElementById('activationInput').value.trim().toUpperCase();
+  var err = document.getElementById('activationErr');
+  err.innerText = '';
+
+  if(!gmail){ err.innerText = 'اكتب الجيميل الأول'; return; }
+  if(!isValidGmail(gmail)){ err.innerText = '❌ الجيميل مش صحيح'; return; }
+  if(!code){ err.innerText = 'اكتب كود التفعيل'; return; }
+  if(SERVER_URL === "حط_لينك_السيرفر_هنا"){ err.innerText = '❌ السيرفر لسه مش متوصل'; return; }
+
+  err.innerText = 'جاري التأكد من السيرفر...';
+  try{
+    var check = await callServer("checkPass", { code: code });
+    if(!check.ok){ err.innerText = check.msg; return; }
+
+    var pass = "";
+    if(check.hasPass){
+      pass = document.getElementById('newPassInput').value.trim();
+      if(!pass){ err.innerText = 'الكود متفعل قبل كده - اكتب الباسورد'; return; }
+    } else {
+      var p1 = document.getElementById('newPassInput').value.trim();
+      var p2 = document.getElementById('newPassConfirm').value.trim();
+      if(p1.length < 4){ err.innerText = '❌ اعمل باسورد 4 حروف على الأقل'; return; }
+      if(p1 !== p2){ err.innerText = '❌ الباسوردين مش زي بعض'; return; }
+      pass = p1;
+    }
+
+    var res = await callServer("activate", { code: code, gmail: gmail, password: pass, device: getDeviceId() });
+    if(!res.ok){ err.innerText = res.msg; return; }
+
+    safeSet('zikrayat_activated', 'yes');
+    safeSet('my_activation', code);
+    safeSet('my_gmail', gmail);
+    document.getElementById('activation').style.display = 'none';
+    showLockScreen();
+    showToast('✅ تم التفعيل من السيرفر');
+  } catch(e){
+    err.innerText = '❌ السيرفر مش شغال - جرب تاني';
+  }
+}
+
+function showLockScreen(){
+  document.getElementById('lock').style.display = 'flex';
+  var savedGmail = safeGet('my_gmail');
+  var savedCode = safeGet('my_activation');
+  if(savedGmail && savedCode){
+    document.getElementById('savedLogin').style.display = 'block';
+    document.getElementById('fullLogin').style.display = 'none';
+    document.getElementById('savedGmailShow').innerText = savedGmail;
+    document.getElementById('savedCodeShow').innerText = savedCode;
+    document.getElementById('pwInputSaved').value = '';
+  } else {
+    document.getElementById('savedLogin').style.display = 'none';
+    document.getElementById('fullLogin').style.display = 'block';
+  }
+}
+
+function showFullLogin(){
+  document.getElementById('savedLogin').style.display = 'none';
+  document.getElementById('fullLogin').style.display = 'block';
+  document.getElementById('loginGmail').value = safeGet('my_gmail') || '';
+  document.getElementById('coupleInput').value = (safeGet('my_activation') || '').toUpperCase();
+}
+
+function backToSaved(){ showLockScreen(); }
+
+window.addEventListener('load', async function(){
+  await openDB();
+  updateStorageInfo();
+  if(safeGet('zikrayat_activated') === 'yes'){
+    document.getElementById('activation').style.display = 'none';
+    showLockScreen();
+  } else {
+    document.getElementById('activation').style.display = 'flex';
+  }
+});
+
+var coupleCode = "", userGmail = "", startDate = "", memories = [], name1 = "", name2 = "";
+var counterTimer = null;
+
+async function enterWithSaved(){
+  var p = document.getElementById('pwInputSaved').value.trim();
+  var err = document.getElementById('err');
+  err.innerText = '';
+  var savedGmail = safeGet('my_gmail');
+  var savedCode = safeGet('my_activation');
+  if(!p){ err.innerText = 'اكتب الباسورد'; return; }
+  err.innerText = 'جاري التأكد...';
+  try{
+    var res = await callServer("login", { code: savedCode, gmail: savedGmail, password: p, device: getDeviceId() });
+    if(!res.ok){ err.innerText = res.msg; return; }
+    coupleCode = savedCode;
+    userGmail = savedGmail;
+    document.getElementById('lock').style.display = 'none';
+    document.getElementById('showCode').innerText = savedCode;
+    await loadData();
+    startCounter();
+    showToast('أهلا بيك تاني ❤️');
+  } catch(e){
+    err.innerText = '❌ السيرفر مش شغال';
+  }
+}
+
+async function enterApp(){
+  var g = document.getElementById('loginGmail').value.trim().toLowerCase();
+  var c = document.getElementById('coupleInput').value.trim().toUpperCase();
+  var p = document.getElementById('pwInput').value.trim();
+  var err = document.getElementById('err');
+  err.innerText = '';
+
+  if(!isValidGmail(g)){ err.innerText = 'اكتب الجيميل الصح'; return; }
+  if(!c){ err.innerText = 'اكتب الكود بتاعكم'; return; }
+  if(!p){ err.innerText = 'اكتب الباسورد'; return; }
+
+  err.innerText = 'جاري التأكد...';
+  try{
+    var res = await callServer("login", { code: c, gmail: g, password: p, device: getDeviceId() });
+    if(!res.ok){ err.innerText = res.msg; return; }
+    safeSet('my_gmail', g);
+    safeSet('my_activation', c);
+    safeSet('zikrayat_activated', 'yes');
+    coupleCode = c;
+    userGmail = g;
+    document.getElementById('lock').style.display = 'none';
+    document.getElementById('showCode').innerText = c;
+    await loadData();
+    startCounter();
+  } catch(e){
+    err.innerText = '❌ السيرفر مش شغال';
+  }
+}
+
+function logoutAndReset(){
+  if(!confirm('هتخرج من الجهاز ده؟')) return;
+  coupleCode = "";
+  userGmail = "";
+  memories = [];
+  clearInterval(counterTimer);
+  document.getElementById('pwInputSaved').value = '';
+  document.getElementById('pwInput').value = '';
+  document.getElementById('err').innerText = '';
+  render();
+  showLockScreen();
+  showToast('تم تسجيل الخروج من الجلسة الحالية');
+}
+
+// ===== البيانات والعدّاد =====
+async function loadData(){
+  startDate = "";
+  name1 = "";
+  name2 = "";
+  try{
+    var all = await dbGetAll('settings');
+    var info = {};
+    all.forEach(function(x){ if(x.key === 'info_' + coupleCode) info = x.value || {}; });
+    if(info.date) startDate = info.date;
+    if(info.name1) name1 = info.name1;
+    if(info.name2) name2 = info.name2;
+
+    var allMem = await dbGetAll('memories');
+    memories = allMem.filter(function(m){ return m.couple === coupleCode; });
+    if(!Array.isArray(memories)) memories = [];
+  } catch(e){
+    memories = [];
+  }
+  updateHeader();
+  render();
+  updateStorageInfo();
+  checkAnniversaries();
+}
+
+function updateHeader(){
+  document.getElementById('coupleNamesDisplay').innerText = (name1 && name2) ? (name1 + ' ❤️ ' + name2) : 'اكتب الأسماء من ⚙️ الضبط';
+  document.getElementById('dateDisplay').innerText = startDate || 'اختار التاريخ من الضبط';
+  document.getElementById('setDate').value = startDate || '';
+  document.getElementById('setName1').value = name1 || '';
+  document.getElementById('setName2').value = name2 || '';
+}
+
+function openSettings(){
+  updateHeader();
+  document.getElementById('settingsModal').style.display = 'flex';
+}
+
+async function saveSettings(){
+  var d = document.getElementById('setDate').value;
+  if(d){
+    var picked = parseLocalDate(d);
+    var today = new Date();
+    today.setHours(23, 59, 59, 999);
+    if(picked && picked > today){
+      showToast('❌ التاريخ مينفعش في المستقبل');
+      return;
+    }
+    startDate = d;
+  }
+  name1 = document.getElementById('setName1').value.trim() || name1;
+  name2 = document.getElementById('setName2').value.trim() || name2;
+  await dbPut('settings', { key: 'info_' + coupleCode, value: { date: startDate, name1: name1, name2: name2 } });
+  updateHeader();
+  startCounter();
+  checkAnniversaries();
+  document.getElementById('settingsModal').style.display = 'none';
+  showToast('✅ اتحفظ');
+}
+
+function updateCounterTick(){
+  if(!startDate) return;
+  var base = parseLocalDate(startDate);
+  if(!base) return;
+  var diff = Date.now() - base.getTime();
+  if(diff < 0) diff = 0;
+  document.getElementById('d').innerText = Math.floor(diff / 86400000);
+  document.getElementById('h').innerText = Math.floor((diff % 86400000) / 3600000);
+  document.getElementById('m').innerText = Math.floor((diff % 3600000) / 60000);
+  document.getElementById('s').innerText = Math.floor((diff % 60000) / 1000);
+}
+
+function startCounter(){
+  clearInterval(counterTimer);
+  updateCounterTick();
+  counterTimer = setInterval(updateCounterTick, 1000);
+}
+
+// ===== الصور والذكريات =====
+function compressImage(file,cb){
+  var r = new FileReader();
+  r.onload = function(e){
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement('canvas');
+      var max = 900;
+      var w = img.width, h = img.height;
+      if(w > max){ h = h * max / w; w = max; }
+      if(h > max){ w = w * max / h; h = max; }
+      c.width = w;
+      c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(c.toDataURL('image/jpeg', 0.75));
+    };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+var pendingImg = null;
+document.getElementById('file').addEventListener('change', function(e){
+  if(!e.target.files[0]) return;
+  compressImage(e.target.files[0], function(comp){
+    pendingImg = comp;
+    document.getElementById('addPrev').src = comp;
+    document.getElementById('addPrev').style.display = 'block';
+  });
+});
+
+async function saveMemory(){
+  var t = document.getElementById('title').value.trim() || 'ذكرى';
+  var de = document.getElementById('desc').value.trim();
+  if(!de && !pendingImg){ showToast('اكتب حاجة أو اختار صورة'); return; }
+  var uniqueTime = Date.now();
+  while(memories.some(function(item){ return item.time === uniqueTime; })){
+    uniqueTime++;
+  }
+  var o = {
+    title: t,
+    desc: de,
+    type: document.getElementById('type').value,
+    img: pendingImg,
+    time: uniqueTime,
+    couple: coupleCode,
+    gmail: userGmail
+  };
+  await dbPut('memories', o);
+  memories.push(o);
+  render();
+  updateStorageInfo();
+  checkAnniversaries();
+  document.getElementById('addModal').style.display = 'none';
+  document.getElementById('title').value = '';
+  document.getElementById('desc').value = '';
+  document.getElementById('file').value = '';
+  document.getElementById('addPrev').style.display = 'none';
+  pendingImg = null;
+  showToast('✅ اتحفظت');
+}
+
+function render(){
+  var list = document.getElementById('list');
+  list.innerHTML = '';
+  if(!memories.length){
+    list.innerHTML = '<div class="card" style="text-align:center">لسه مفيش ذكريات ❤️✨</div>';
+    return;
+  }
+  var rev = [].concat(memories).sort(function(a,b){ return (b.time || 0) - (a.time || 0); });
+  var html = '';
+  for(var i = 0; i < rev.length; i++){
+    var mm = rev[i];
+    var safeTime = Number(mm.time) || 0;
+    var imgTag = (mm.img && isSafeImageSrc(mm.img))
+      ? '<img src="' + escapeHtml(mm.img) + '" alt="' + escapeHtml(mm.title) + '" style="width:100%;border-radius:14px;margin-top:10px" loading="lazy">'
+      : '';
+    var formattedDesc = escapeHtml(mm.desc).replace(/\n/g, '<br>');
+    html += '<div class="card">' +
+      '<small style="color:#ad1457">' + escapeHtml(mm.type) + '</small>' +
+      '<h3 style="margin:8px 0">' + escapeHtml(mm.title) + '</h3>' +
+      '<p style="margin:0">' + formattedDesc + '</p>' +
+      imgTag +
+      '<br><button type="button" onclick="deleteLocal(' + safeTime + ')" style="background:#c62828;color:#fff;border:none;padding:6px 12px;border-radius:8px;margin-top:10px;cursor:pointer">حذف</button>' +
+      '</div>';
+  }
+  list.innerHTML = html;
+}
+
+async function deleteLocal(t){
+  if(!confirm('تحذف الذكرى دي؟')) return;
+  await dbDelete('memories', t);
+  memories = memories.filter(function(x){ return x.time != t; });
+  render();
+  updateStorageInfo();
+  checkAnniversaries();
+}
+
+async function updateStorageInfo(){
+  try{
+    if(navigator.storage && navigator.storage.estimate){
+      var est = await navigator.storage.estimate();
+      var used = ((est.usage || 0) / 1024 / 1024).toFixed(1);
+      var quota = ((est.quota || 0) / 1024 / 1024).toFixed(0);
+      var pct = Math.min(100, ((est.usage || 0) / (est.quota || 1) * 100)).toFixed(1);
+      document.getElementById('storageFill').style.width = pct + '%';
+      document.getElementById('storageText').innerText = 'استخدمت ' + used + ' ميجا من ' + quota + ' ميجا متاحة';
+    }
+  } catch(e){}
+}
+
+// ===== النسخ الاحتياطي (تصدير واستيراد آمن) =====
+function exportBackup(){
+  if(!coupleCode){ showToast('سجل دخول الأول'); return; }
+  var data = {
+    version: 2,
+    coupleCode: coupleCode,
+    gmail: userGmail,
+    info: { date: startDate, name1: name1, name2: name2 },
+    memories: memories,
+    exportDate: new Date().toISOString()
+  };
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'zikrayat-' + (userGmail || 'backup') + '-' + Date.now() + '.json';
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  showToast('✅ اتصدرت النسخة الاحتياطية');
+}
+
+document.getElementById('importFile').addEventListener('change', function(e){
+  var f = e.target.files[0];
+  e.target.value = '';
+  if(!f) return;
+  if(!coupleCode){ showToast('سجل دخول الأول قبل الاستيراد'); return; }
+
+  var r = new FileReader();
+  r.onload = async function(ev){
+    try{
+      var data = JSON.parse(ev.target.result);
+      if(!data || typeof data !== 'object'){ showToast('❌ الملف مش صحيح'); return; }
+
+      if(data.coupleCode && coupleCode && data.coupleCode !== coupleCode){
+        if(!confirm('النسخة دي معموله لكود مختلف (' + data.coupleCode + '). تحب تستوردها على الكود الحالي؟')) return;
+      }
+
+      if(data.info && typeof data.info === 'object'){
+        var nextDate = data.info.date || startDate;
+        var nextName1 = data.info.name1 || name1;
+        var nextName2 = data.info.name2 || name2;
+        startDate = nextDate;
+        name1 = nextName1;
+        name2 = nextName2;
+        await dbPut('settings', { key: 'info_' + coupleCode, value: { date: startDate, name1: name1, name2: name2 } });
+        updateHeader();
+        startCounter();
+      }
+
+      var importedCount = 0;
+      if(Array.isArray(data.memories)){
+        var existingTimes = new Set(memories.map(function(m){ return m.time; }));
+        for(var i = 0; i < data.memories.length; i++){
+          var raw = data.memories[i];
+          if(!raw || typeof raw !== 'object') continue;
+          var mTime = Number(raw.time) || (Date.now() + i);
+          while(existingTimes.has(mTime)){ mTime++; }
+          existingTimes.add(mTime);
+
+          var cleanMem = {
+            title: String(raw.title || 'ذكرى'),
+            desc: String(raw.desc || ''),
+            type: String(raw.type || 'ذكرى ❤️✨'),
+            img: (raw.img && isSafeImageSrc(raw.img)) ? raw.img : null,
+            time: mTime,
+            couple: coupleCode,
+            gmail: userGmail || String(raw.gmail || '')
+          };
+          await dbPut('memories', cleanMem);
+          memories.push(cleanMem);
+          importedCount++;
+        }
+      }
+
+      render();
+      updateStorageInfo();
+      checkAnniversaries();
+      showToast('✅ تم استيراد ' + importedCount + ' ذكرى بنجاح');
+    } catch(err){
+      showToast('❌ الملف مش صحيح أو تالف');
+    }
+  };
+  r.readAsText(f);
+});
+
+// ===== إشعارات الذكرى السنوية =====
+async function enableNotifications(){
+  if(!("Notification" in window)){ showToast('موبايلك مش بيدعم الإشعارات'); return; }
+  var perm = await Notification.requestPermission();
+  if(perm === "granted"){
+    safeSet('zikra_notif', 'yes');
+    showToast('✅ اتفعلت الإشعارات - هنفكرك كل سنة ❤️');
+    checkAnniversaries();
+    new Notification("ذكريات 👑", { body: "كده الإشعارات شغالة - هنفكرك في كل ذكرى سنوية ❤️", icon: "icon-512.png" });
+  } else {
+    showToast('❌ لازم توافق على الإشعارات من المتصفح');
+  }
+}
+
+function checkAnniversaries(){
+  var today = new Date();
+  var found = [];
+  var banner = document.getElementById('anniversaryBanner');
+
+  if(startDate){
+    var start = parseLocalDate(startDate);
+    if(start && start.getMonth() === today.getMonth() && start.getDate() === today.getDate()){
+      var years = today.getFullYear() - start.getFullYear();
+      if(years > 0){
+        var pairLabel = (name1 && name2) ? (name1 + ' ❤️ ' + name2) : 'حكايتكم';
+        found.push('❤️ عدى ' + years + ' سنة على بداية ' + pairLabel);
+      }
+    }
+  }
+
+  memories.forEach(function(m){
+    var d = new Date(Number(m.time));
+    if(!isNaN(d.getTime()) && d.getMonth() === today.getMonth() && d.getDate() === today.getDate()){
+      var mYears = today.getFullYear() - d.getFullYear();
+      if(mYears > 0) found.push('🎉 عدى ' + mYears + ' سنة على ذكرى: ' + (m.title || 'ذكرى'));
+    }
+  });
+
+  if(found.length > 0){
+    if(banner){
+      banner.style.display = 'block';
+      document.getElementById('anniversaryText').innerText = found.join('\n');
+    }
+    if(safeGet('zikra_notif') === 'yes' && Notification.permission === "granted"){
+      var lastNotified = safeGet('zikra_last_notif');
+      var todayStr = today.toDateString();
+      if(lastNotified !== todayStr){
+        safeSet('zikra_last_notif', todayStr);
+        new Notification("ذكريات 👑 - ذكرى سنوية ❤️", { body: found.join('\n'), icon: "icon-512.png", tag: "anniversary" });
+      }
+    }
+  } else if(banner){
+    banner.style.display = 'none';
+  }
+  return found;
+}
+
+document.getElementById('anniversaryBanner').addEventListener('click', function(){
+  document.getElementById('list').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
